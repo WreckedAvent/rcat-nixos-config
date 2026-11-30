@@ -22,6 +22,7 @@ in {
 
         # productivity
         libreoffice-qt-stable
+        focuswriter
       ];
   };
 }

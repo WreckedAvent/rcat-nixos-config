@@ -15,7 +15,7 @@ in {
     services.ollama = {
       enable = true;
       package = pkgs.ollama-rocm;
-      loadModels = ["qwen3.6" "ornith1.5"];
+      loadModels = ["qwen3.6"];
       environmentVariables = {
         OLLAMA_CONTEXT_LENGTH = "256000";
       };
