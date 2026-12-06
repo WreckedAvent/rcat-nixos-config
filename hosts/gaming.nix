@@ -80,17 +80,17 @@ in {
         (pkgs.satisfactorymodmanager.overrideAttrs {
           # todo: remove all of this
           pname = "satisfactorymodmanager";
-          version = "3.1.0";
+          version = "3.2.0";
 
           # update github ref
           src = pkgs.fetchFromGitHub {
             owner = "satisfactorymodding";
             repo = "SatisfactoryModManager";
-            tag = "v3.1.0";
-            hash = "sha256-X8uky9+FhtaAHMY6XrvTZTo3mILcWnlrjq/1SJ9UBkw=";
+            tag = "v3.2.0";
+            hash = "sha256-J2sFYcEeOY1m5U0lPHO4JZKjvUO4P7fDYmX1MLotKiQ=";
           };
 
-          vendorHash = "sha256-a8o69vrW6TfrYmBRlSNE4NqemJUBFQilsVj+qwLYcbo=";
+          vendorHash = "sha256-Z9ttTB9Djluxu0idASNeJq1mRF1VdBFybizc0j65ERc=";
         })
       ])
     ];

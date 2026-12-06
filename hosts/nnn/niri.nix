@@ -1,11 +1,6 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}: {
+{pkgs, ...}: {
+  # requirements
   programs.niri.enable = true;
-  security.polkit.enable = true; # polkit
   services.gnome.gnome-keyring.enable = true; # secret service
   security.pam.services.swaylock = {};
 
@@ -18,22 +13,21 @@
     swaylock
     # notifications
     mako
-    # greeter
-    tuigreet
     # x11
     xwayland-satellite
   ];
 
-  services.greetd = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
+
     settings = {
-      default_session = let
-        niri = lib.getExe config.programs.niri.package;
-        tui-greet = lib.getExe pkgs.tuigreet;
-      in {
-        command = "${tui-greet} --time --cmd  ${niri}";
-        user = "greeter";
-      };
+      cursor.size = 24;
+      keyboard.layout = "us";
+    };
+
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
     };
   };
 

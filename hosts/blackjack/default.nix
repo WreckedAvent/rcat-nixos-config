@@ -7,6 +7,7 @@
     "steam"
     "steam-unwrapped"
     "claude-code"
+    "spotify"
   ];
 
   flake.nixosConfigurations.blackjack = with inputs;

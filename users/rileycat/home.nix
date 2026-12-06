@@ -22,7 +22,7 @@
       zed = true;
     };
 
-    environment.nnn = false;
+    environment.nnn = true;
 
     productivity.libreOffice = pkgs.stdenv.hostPlatform.isLinux;
 
@@ -37,6 +37,8 @@
     jq
     nnn
     ripgrep
+
+    bibata-cursors
   ];
 
   programs.fzf = {

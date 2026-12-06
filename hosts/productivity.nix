@@ -28,7 +28,7 @@ in {
 
     environment.systemPackages = lib.mkMerge [
       (mkIf opts.distrobox [pkgs.distrobox])
-      (mkIf opts.spotify [pkgs.spotify-player])
+      (mkIf opts.spotify [pkgs.spotify-player pkgs.spotify])
       (mkIf opts.youtube-music [pkgs.kdePackages.audiotube])
     ];
   };

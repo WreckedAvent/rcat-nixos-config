@@ -3,7 +3,6 @@
   withSystem,
   lib,
   config,
-  self,
   ...
 }: {
   perSystem = {system, ...}: {

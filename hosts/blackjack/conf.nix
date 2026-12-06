@@ -11,7 +11,7 @@
     ../productivity.nix
     ../utils.nix
 
-    ../kde.nix
+    ../nnn
   ];
 
   services.printing.enable = true;
