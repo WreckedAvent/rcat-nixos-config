@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.rcat.environment;
@@ -11,6 +12,7 @@ in {
   };
 
   config = mkIf cfg.nnn {
+
     programs.noctalia = {
       enable = true;
 

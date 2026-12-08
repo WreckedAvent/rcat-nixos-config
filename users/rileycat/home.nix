@@ -10,6 +10,7 @@
     ../nnn.nix
     ../productivity.nix
     ../terminal.nix
+    ../theme.nix
   ];
 
   home.username = lib.mkDefault "rileycat";
@@ -20,6 +21,14 @@
       direnv = true;
       helix = true;
       zed = true;
+    };
+
+    theme.cursor = {
+      # https://github.com/catppuccin/cursors
+      enable = true;
+      package = pkgs.catppuccin-cursors.mochaLavender;
+      name = "catppuccin-mocha-dark-cursors";
+      size = 21;
     };
 
     environment.nnn = true;
@@ -37,8 +46,6 @@
     jq
     nnn
     ripgrep
-
-    bibata-cursors
   ];
 
   programs.fzf = {
