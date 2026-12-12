@@ -26,8 +26,8 @@
     };
     
     cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Ice";
+      package = pkgs.catppuccin-cursors.mochaLavender;
+      name = "catppuccin-mocha-lavender-cursors";
     };
   };
 

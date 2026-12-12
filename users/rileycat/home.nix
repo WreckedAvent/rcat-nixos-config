@@ -10,7 +10,6 @@
     ../nnn.nix
     ../productivity.nix
     ../terminal.nix
-    ../theme.nix
   ];
 
   home.username = lib.mkDefault "rileycat";
@@ -22,20 +21,23 @@
       helix = true;
       zed = true;
     };
-
-    theme.cursor = {
-      # https://github.com/catppuccin/cursors
-      enable = true;
-      package = pkgs.catppuccin-cursors.mochaLavender;
-      name = "catppuccin-mocha-dark-cursors";
-      size = 21;
-    };
-
+    
     environment.nnn = true;
 
     productivity.libreOffice = pkgs.stdenv.hostPlatform.isLinux;
 
     terminal.zsh = true;
+  };
+
+  home.pointerCursor = {
+    # https://github.com/catppuccin/cursors
+    enable = true;
+    package = pkgs.catppuccin-cursors.mochaLavender;
+    name = "catppuccin-mocha-lavender-cursors";
+    size = 21;
+
+    gtk.enable = true;
+    x11.enable = true;
   };
 
   home.packages = with pkgs; [
