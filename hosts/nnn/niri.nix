@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ...}: {
+{ pkgs, ...}: {
   # requirements
   programs.niri.enable = true;
   services.gnome.gnome-keyring.enable = true; # secret service
@@ -24,9 +24,10 @@
       cursor.size = 24;
       keyboard.layout = "us";
     };
-
-    cursorTheme = lib.mkIf config.rcat.theme.cursor.enable {
-      inherit (config.rcat.theme.cursor) package name;
+    
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
     };
   };
 

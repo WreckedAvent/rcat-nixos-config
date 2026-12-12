@@ -18,7 +18,7 @@ in {
       else false;
   in {
     environment.systemPackages = mkIf ai [
-      ("omnisharp-roslyn" |> toPath |> callPackage)
+      (callPackage (toPath "omnisharp-roslyn"))
     ];
   };
 }
