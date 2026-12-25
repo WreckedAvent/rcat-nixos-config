@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ../ai.nix
     ../audio.nix
@@ -62,6 +66,9 @@
     qbittorrent
     telegram-desktop
   ];
+
+  networking.firewall.allowedTCPPorts = [7777];
+  networking.firewall.allowedUDPPorts = [7777];
 
   # the version this file was generated with
   system.stateVersion = "25.05";

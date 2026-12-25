@@ -5,9 +5,11 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    qalculate-gtk
+
     # kde packages
     kdePackages.kate
-    kdePackages.kcalc
+    kdePackages.kalk
     kdePackages.kdenlive
 
     # styling qt

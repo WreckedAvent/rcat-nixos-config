@@ -21,7 +21,7 @@
       helix = true;
       zed = true;
     };
-    
+
     environment.nnn = true;
 
     productivity.libreOffice = pkgs.stdenv.hostPlatform.isLinux;

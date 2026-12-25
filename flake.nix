@@ -11,7 +11,7 @@
 
     # a formatter closest to how i write nix
     alejandra = {
-      url = "github:kamadorueda/alejandra/4.0.0";
+      url = "github:kamadorueda/alejandra/6.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

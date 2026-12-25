@@ -1,4 +1,4 @@
-{ pkgs, ...}: {
+{pkgs, ...}: {
   # requirements
   programs.niri.enable = true;
   services.gnome.gnome-keyring.enable = true; # secret service
@@ -24,7 +24,7 @@
       cursor.size = 24;
       keyboard.layout = "us";
     };
-    
+
     cursorTheme = {
       package = pkgs.catppuccin-cursors.mochaLavender;
       name = "catppuccin-mocha-lavender-cursors";
