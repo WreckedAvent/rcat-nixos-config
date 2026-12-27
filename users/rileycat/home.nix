@@ -3,7 +3,7 @@
   config,
   lib,
   ...
-}: {
+}: lib.mkIf true {
   imports = [
     ../coding.nix
     ../nix-utils.nix
