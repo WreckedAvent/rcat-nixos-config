@@ -17,18 +17,18 @@
 
   services.desktopManager.plasma6.enable = true;
 
-  environment.systemPackages =
-    with pkgs;
-    with kdePackages; [
-      # 1st party
+  environment.systemPackages = let
+    first-party = with pkgs.kdePackages; [
       kate
-      plasma-systemmonitor
       kcalc
       kdenlive
-
-      # 3rd party
-      qtstyleplugin-kvantum
-      plasma-browser-integration
-      catppuccin-sddm
+      plasma-systemmonitor
     ];
+    third-party = with pkgs; [
+      catppuccin-sddm
+      plasma-browser-integration
+      qtstyleplugin-kvantum
+    ];
+  in
+    first-party ++ third-party;
 }

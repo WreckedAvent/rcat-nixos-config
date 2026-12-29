@@ -14,7 +14,7 @@
 
       # forcefully overwrite packages that don't let us do it nicely
       overlays = [
-        (self: super: {
+        (_: _: {
           alejandra = inputs.alejandra.defaultPackage.${system};
         })
       ];
@@ -22,10 +22,9 @@
   };
 
   # use configured nixpkgs
-  flake.genericModules.nixpkgs = {config, ...}: {
-    nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-      {pkgs, ...}:
-        pkgs
-    );
+  flake.genericModules.nixpkgs = nixosModuleArgs: let
+    inherit (nixosModuleArgs.config.nixpkgs.hostPlatform) system;
+  in {
+    nixpkgs.pkgs = withSystem system ({pkgs, ...}: pkgs);
   };
 }
