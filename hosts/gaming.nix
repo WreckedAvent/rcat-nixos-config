@@ -44,8 +44,7 @@ in {
 
   config = {
     assertions = let
-      amd = cfg.hardware.amd;
-      nvidia = cfg.hardware.nvidia;
+      inherit (cfg.hardware) amd nvidia;
     in [
       {
         assertion = !(amd && nvidia) && (amd || nvidia);

@@ -31,6 +31,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nib.url = "github:manic-systems/nib";
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     nixos-wsl = {
@@ -78,24 +80,10 @@
           self.nixosModules.fonts
           self.nixosModules.customPackages
           self.nixosModules."rileycat"
+          self.nixosModules.nib
+          self.nixosModules.noctalia
 
           catppuccin.nixosModules.default
-
-          ({
-            pkgs,
-            lib,
-            config,
-            ...
-          }: let
-            opts = config.rcat.noctalia;
-            sys = pkgs.stdenv.hostPlatform.system;
-          in {
-            options.rcat.noctalia.enable = lib.mkEnableOption "noctalia shell";
-
-            config.environment.systemPackages = lib.mkIf opts.enable [
-              noctalia.packages.${sys}.default
-            ];
-          })
         ];
 
         darwinDefaults = [
@@ -119,6 +107,8 @@
         ./fonts.nix
         ./rcat.nix
         ./nixpkgs.nix
+        ./noctalia.nix
+        ./nib.nix
 
         ./users/rileycat
 

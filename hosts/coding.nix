@@ -13,6 +13,7 @@ in {
 
   config = {
     rcat.fonts.nerd = mkDefault true;
+    rcat.nib.enable = mkDefault true;
     environment.systemPackages = mkIf cfg.lsp (with pkgs; [
       gopls
       marksman

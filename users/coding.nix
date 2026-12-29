@@ -23,6 +23,7 @@ in {
           end-of-line-diagnostics = "hint";
           rulers = [80 120];
 
+          # this character doesn't show up on macos for ... reasons
           indent-guides = {
             character =
               if pkgs.stdenv.hostPlatform.isLinux
@@ -41,6 +42,20 @@ in {
             display-inlay-hints = true;
           };
         };
+      };
+
+      languages = {
+        # nib setup
+        language-server.nib = {
+          command = "nib";
+          args = ["lsp"];
+        };
+
+        language = [{
+          name = "nix";
+          auto-format = true;
+          language-servers = ["nib"];
+        }];
       };
     };
 
