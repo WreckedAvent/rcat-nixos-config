@@ -4,11 +4,12 @@
     ../boot.nix
     ../coding.nix
     ../i18n.nix
-    ../kde.nix
     ../nix.nix
     ../networking.nix
     ../productivity.nix
     ../utils.nix
+
+    ../nnn
   ];
 
   services.printing.enable = true;
